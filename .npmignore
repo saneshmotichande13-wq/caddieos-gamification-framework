@@ -1,0 +1,9 @@
+src/
+tests/
+examples/**/*.ts
+docs/
+.github/
+coverage/
+tsconfig.json
+eslint.config.js
+

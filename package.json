@@ -1,0 +1,60 @@
+{
+  "name": "caddieos-gamification-framework",
+  "version": "0.1.0",
+  "description": "An open-source TypeScript framework for gamified golf learning, progression and coach-verified play.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Sanesh Motichande",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saneshmotichande13/caddieos-gamification-framework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/saneshmotichande13/caddieos-gamification-framework/issues"
+  },
+  "homepage": "https://github.com/saneshmotichande13/caddieos-gamification-framework#readme",
+  "keywords": [
+    "golf",
+    "golf-tech",
+    "gamification",
+    "sports-tech",
+    "typescript",
+    "json-schema",
+    "education",
+    "youth-sports"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "TRADEMARKS.md"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "demo": "tsx examples/three-hole-demo/demo.ts",
+    "audit:deps": "npm audit --audit-level=moderate"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "@types/node": "^22.10.7",
+    "eslint": "^9.18.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.20.0"
+  }
+}
+
