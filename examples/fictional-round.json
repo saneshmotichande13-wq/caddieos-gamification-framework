@@ -1,0 +1,37 @@
+{
+  "id": "round_demo_self_reported",
+  "playerId": "player_alex_morgan",
+  "courseId": "course_demo_links",
+  "occurredAt": "2026-03-05T15:30:00.000Z",
+  "holeScores": [
+    {
+      "holeId": "demo_hole_1",
+      "strokes": 4,
+      "putts": 2,
+      "greenInRegulation": false
+    },
+    {
+      "holeId": "demo_hole_2",
+      "strokes": 5,
+      "putts": 2,
+      "fairwayHit": true,
+      "greenInRegulation": false
+    },
+    {
+      "holeId": "demo_hole_3",
+      "strokes": 6,
+      "putts": 2,
+      "fairwayHit": true,
+      "greenInRegulation": true
+    }
+  ],
+  "verification": {
+    "status": "self_reported",
+    "submittedAt": "2026-03-05T16:10:00.000Z",
+    "note": "Fictional demo self-report."
+  },
+  "missionIds": [
+    "mission_first_three"
+  ]
+}
+

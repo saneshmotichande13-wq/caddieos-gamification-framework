@@ -1,0 +1,28 @@
+{
+  "id": "course_demo_links",
+  "name": "Demo Links Course",
+  "holes": [
+    {
+      "id": "demo_hole_1",
+      "number": 1,
+      "par": 3,
+      "displayName": "Short Harbour",
+      "demoLengthYards": 142
+    },
+    {
+      "id": "demo_hole_2",
+      "number": 2,
+      "par": 4,
+      "displayName": "Falcon Bend",
+      "demoLengthYards": 386
+    },
+    {
+      "id": "demo_hole_3",
+      "number": 3,
+      "par": 5,
+      "displayName": "Long Meadow",
+      "demoLengthYards": 512
+    }
+  ]
+}
+

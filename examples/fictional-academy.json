@@ -1,0 +1,16 @@
+{
+  "id": "academy_northwind",
+  "name": "Northwind Golf Academy",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "teams": [
+    {
+      "id": "team_falcons",
+      "name": "Northwind Falcons"
+    },
+    {
+      "id": "team_eagles",
+      "name": "Coastal Eagles"
+    }
+  ]
+}
+
