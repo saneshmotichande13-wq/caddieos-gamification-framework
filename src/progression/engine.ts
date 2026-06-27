@@ -1,5 +1,5 @@
 import type {
-  DemoProgressionConfig,
+  ProgressionConfig,
   Mission,
   PenaltyEvent,
   ProgressionProfile,
@@ -10,7 +10,7 @@ import type {
 } from "../models/types.js";
 import { DemoProgressionConfig as defaultConfig } from "./config.js";
 
-export function verificationWeight(status: VerificationStatus, config: DemoProgressionConfig = defaultConfig): number {
+export function verificationWeight(status: VerificationStatus, config: ProgressionConfig = defaultConfig): number {
   if (status === "coach_approved") return config.verificationWeights.coachApproved;
   if (status === "self_reported") return config.verificationWeights.selfReported;
   return config.verificationWeights.rejected;
@@ -18,7 +18,7 @@ export function verificationWeight(status: VerificationStatus, config: DemoProgr
 
 export function calculateRoundProgression(
   round: Round,
-  config: DemoProgressionConfig = defaultConfig
+  config: ProgressionConfig = defaultConfig
 ): RoundProgressionResult {
   const holesCompleted = round.holeScores.length;
   const weight = verificationWeight(round.verification.status, config);
@@ -49,7 +49,7 @@ export function createProgressionProfile(playerId: string): ProgressionProfile {
 export function applyRoundProgression(
   profile: ProgressionProfile,
   round: Round,
-  config: DemoProgressionConfig = defaultConfig
+  config: ProgressionConfig = defaultConfig
 ): ProgressionProfile {
   const result = calculateRoundProgression(round, config);
   const totalXp = Math.max(profile.totalXp, profile.totalXp + Math.max(0, result.xpAwarded));
@@ -89,4 +89,3 @@ export function applyPenalty(profile: ProgressionProfile, penalty: PenaltyEvent)
     leaguePoints: profile.leaguePoints + penalty.leaguePointDelta
   };
 }
-

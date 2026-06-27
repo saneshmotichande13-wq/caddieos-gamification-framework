@@ -19,7 +19,17 @@ import {
 } from "../../src/index.js";
 
 function readExample<T>(name: string): T {
-  return JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url), "utf8")) as T;
+  const sourceCandidate = new URL(`../${name}`, import.meta.url);
+  const compiledCandidate = new URL(`../../../examples/${name}`, import.meta.url);
+  for (const candidate of [sourceCandidate, compiledCandidate]) {
+    try {
+      return JSON.parse(readFileSync(candidate, "utf8")) as T;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code !== "ENOENT") throw error;
+    }
+  }
+  throw new Error(`Example fixture not found: ${name}`);
 }
 
 export function runThreeHoleDemo() {
@@ -110,4 +120,3 @@ export function runThreeHoleDemo() {
 if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(JSON.stringify(runThreeHoleDemo(), null, 2));
 }
-

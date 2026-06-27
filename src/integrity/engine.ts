@@ -1,16 +1,16 @@
 import type {
-  DemoProgressionConfig,
   IntegrityProfile,
+  ProgressionConfig,
   PenaltyEvent,
   RoundVerification
 } from "../models/types.js";
 import { DemoProgressionConfig as defaultConfig } from "../progression/config.js";
 
-export function clampIntegrity(score: number, config: DemoProgressionConfig = defaultConfig): number {
+export function clampIntegrity(score: number, config: ProgressionConfig = defaultConfig): number {
   return Math.max(config.integrity.minimumScore, Math.min(config.integrity.maximumScore, score));
 }
 
-export function createIntegrityProfile(playerId: string, config: DemoProgressionConfig = defaultConfig): IntegrityProfile {
+export function createIntegrityProfile(playerId: string, config: ProgressionConfig = defaultConfig): IntegrityProfile {
   return {
     playerId,
     score: config.integrity.initialScore,
@@ -21,7 +21,7 @@ export function createIntegrityProfile(playerId: string, config: DemoProgression
 export function applyVerificationToIntegrity(
   profile: IntegrityProfile,
   verification: RoundVerification,
-  config: DemoProgressionConfig = defaultConfig
+  config: ProgressionConfig = defaultConfig
 ): IntegrityProfile {
   const delta = verification.status === "coach_approved"
     ? config.integrity.coachApprovedDelta
@@ -39,7 +39,7 @@ export function applyVerificationToIntegrity(
 export function applyPenaltyToIntegrity(
   profile: IntegrityProfile,
   penalty: PenaltyEvent,
-  config: DemoProgressionConfig = defaultConfig
+  config: ProgressionConfig = defaultConfig
 ): IntegrityProfile {
   return {
     ...profile,
@@ -47,4 +47,3 @@ export function applyPenaltyToIntegrity(
     notes: [...profile.notes, `Penalty applied: ${penalty.reason}`]
   };
 }
-

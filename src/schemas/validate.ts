@@ -1,11 +1,18 @@
-import Ajv from "ajv";
+import { createRequire } from "node:module";
+import type { ErrorObject, ValidateFunction } from "ajv/dist/ajv.js";
 import { modelSchemas, type ModelSchemaName } from "./schemas.js";
 
-const ajv = new Ajv({ allErrors: true, strict: false });
+type AjvConstructor = new (options: { allErrors: boolean; strict: boolean; addUsedSchema: boolean }) => {
+  compile: (schema: object) => ValidateFunction;
+};
+
+const require = createRequire(import.meta.url);
+const Ajv = require("ajv") as AjvConstructor;
+const ajv = new Ajv({ allErrors: true, strict: false, addUsedSchema: false });
 
 const validators = Object.fromEntries(
   Object.entries(modelSchemas).map(([name, schema]) => [name, ajv.compile(schema)])
-) as Record<ModelSchemaName, ReturnType<Ajv["compile"]>>;
+) as Record<ModelSchemaName, ValidateFunction>;
 
 export interface ValidationResult {
   valid: boolean;
@@ -18,7 +25,7 @@ export function validateModel(kind: ModelSchemaName, value: unknown): Validation
     valid,
     errors: valid
       ? []
-      : (validators[kind].errors ?? []).map((error) => `${error.instancePath || "/"} ${error.message ?? "is invalid"}`)
+      : (validators[kind].errors ?? []).map((error: ErrorObject) => `${error.instancePath || "/"} ${error.message ?? "is invalid"}`)
   };
 }
 
@@ -28,4 +35,3 @@ export function assertValidModel(kind: ModelSchemaName, value: unknown): void {
     throw new Error(`${kind} validation failed: ${result.errors.join("; ")}`);
   }
 }
-

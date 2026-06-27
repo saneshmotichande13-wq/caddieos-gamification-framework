@@ -1,4 +1,4 @@
-import type { DemoProgressionConfig } from "../models/types.js";
+import type { ProgressionConfig } from "../models/types.js";
 
 export const ExampleVerificationWeights = {
   selfReported: 0.35,
@@ -15,7 +15,7 @@ export const FictionalIntegrityRules = {
   rejectedDelta: -10
 } as const;
 
-export const DemoProgressionConfig: DemoProgressionConfig = {
+export const DemoProgressionConfig: ProgressionConfig = {
   participationXp: 20,
   perHoleXp: 4,
   coachApprovedBonusXp: 40,
@@ -24,4 +24,3 @@ export const DemoProgressionConfig: DemoProgressionConfig = {
   verificationWeights: ExampleVerificationWeights,
   integrity: FictionalIntegrityRules
 };
-

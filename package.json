@@ -42,7 +42,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test dist/tests/*.test.js",
-    "demo": "tsx examples/three-hole-demo/demo.ts",
+    "demo": "npm run build && node dist/examples/three-hole-demo/demo.js",
     "audit:deps": "npm audit --audit-level=moderate"
   },
   "dependencies": {
@@ -52,9 +52,7 @@
     "@eslint/js": "^9.18.0",
     "@types/node": "^22.10.7",
     "eslint": "^9.18.0",
-    "tsx": "^4.19.2",
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.20.0"
   }
 }
-

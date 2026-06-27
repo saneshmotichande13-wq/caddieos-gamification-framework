@@ -153,17 +153,17 @@ export interface VerificationWeights {
   rejected: number;
 }
 
-export interface DemoProgressionConfig {
+export interface ProgressionConfig {
   participationXp: number;
   perHoleXp: number;
   coachApprovedBonusXp: number;
   levelThresholds: number[];
   baseLeaguePoints: number;
   verificationWeights: VerificationWeights;
-  integrity: FictionalIntegrityRules;
+  integrity: IntegrityRules;
 }
 
-export interface FictionalIntegrityRules {
+export interface IntegrityRules {
   initialScore: number;
   minimumScore: number;
   maximumScore: number;
@@ -177,4 +177,3 @@ export interface RoundProgressionResult {
   leaguePointsAwarded: number;
   verificationWeight: number;
 }
-
