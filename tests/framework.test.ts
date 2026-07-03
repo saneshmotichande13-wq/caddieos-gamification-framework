@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import {
   applyMissionCompletion,
   applyPenalty,
@@ -60,6 +62,20 @@ test("valid and invalid model data is detected by JSON Schema", () => {
   assert.equal(validateModel("player", player).valid, true);
   assert.equal(validateModel("player", { ...player, displayName: "" }).valid, false);
   assert.equal(validateModel("hole", { id: "hole_bad", number: 1, par: 6 }).valid, false);
+});
+
+test("build emits package-exported JSON Schema files", async () => {
+  const packageJson = JSON.parse(await readFile(resolve("package.json"), "utf8")) as {
+    exports: Record<string, unknown>;
+  };
+  const playerSchemaJson = JSON.parse(await readFile(resolve("dist/schemas/player.json"), "utf8")) as {
+    $id?: string;
+    required?: string[];
+  };
+
+  assert.equal(packageJson.exports["./schemas/*"], "./dist/schemas/*.json");
+  assert.equal(playerSchemaJson.$id, "https://schemas.caddieos.dev/gamification/player.schema.json");
+  assert.equal(playerSchemaJson.required?.includes("displayName"), true);
 });
 
 test("XP calculations allocate XP and XP never decreases", () => {

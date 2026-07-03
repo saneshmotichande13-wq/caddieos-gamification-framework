@@ -25,9 +25,10 @@
   ],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./schemas/*": "./dist/schemas/*.json"
   },
   "files": [
     "dist",
@@ -40,7 +41,7 @@
   "scripts": {
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node scripts/export-schemas.mjs",
     "test": "npm run build && node --test dist/tests/*.test.js",
     "demo": "npm run build && node dist/examples/three-hole-demo/demo.js",
     "audit:deps": "npm audit --audit-level=moderate"

@@ -83,6 +83,25 @@ const result = validateModel("player", {
 if (!result.valid) throw new Error(result.errors.join(", "));
 ```
 
+### Using exported JSON Schemas
+
+The npm package also exports raw JSON Schema files for runtime validators. For
+example, a Node.js service can load the player schema with `ajv`:
+
+```ts
+import Ajv from "ajv";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const playerSchema = require("caddieos-gamification-framework/schemas/player");
+const ajv = new Ajv({ allErrors: true });
+const validatePlayer = ajv.compile(playerSchema);
+
+if (!validatePlayer(candidatePlayer)) {
+  throw new Error(ajv.errorsText(validatePlayer.errors));
+}
+```
+
 Run the fictional demo:
 
 ```bash
